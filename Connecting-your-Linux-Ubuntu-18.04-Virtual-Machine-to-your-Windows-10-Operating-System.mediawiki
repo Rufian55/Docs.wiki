@@ -1,0 +1,23 @@
+This doc describes the process of sharing a folder and files across a virtual machine running Ubuntu 18.04 as a guest OS running, in turn, on a Windows 10 host machine.  The intent is to access a git repo directly from your VM instance and to keep repo working copies updatedand from a shared folder on your Windows machine.  You want to do this because VM's get destroyed / rebooted, etc. and we want to preserve, update, and otherwise easily access the working copy to use with the wonderful IDE's / tools provided on Windows, such as Sublime, et. al. but still have the linux VM environment reflect changes and vice versa.  This is particularly useful for things like setting up a Django Project and Applications development environment without the cost and expense of servers mirroring the production environment.   
+
+We assume you have created the new virtual machine on your desktop using Oracle VM VirtualBox Manager.
+
+On you Host machine (Windows 10), add a new directory being sure to leave it empty.  We use "Ruffian" here w/o quotes.
+
+Right click the Ruffian directory folder, click Properties, Sharing, and Share.  We only shared it with ourselves, but you can do more if you needed.
+
+Now, In your Linux virtual machine instance:
+
+Switch to the root user by entering the command - "sudo su"
+
+Create an empty directory with a name of your choice, located conveniently next to or just above where your project files will live.  We use "Ruffian" located in "/opt" as it seems easier to remember this way, but you can name the directories differently if you wish.
+
+Enter:
+cd /opt
+mkdir Ruffian
+
+Using the VM's window menu bar, select Devices → Shared Folders → Shared Folder Settings
+
+Select "Machine Folders" and click the green + Folder icon on the right hand side.  (See below.)
+
+[[C:\DATA\DataRH\Personal Business\RTI/1.JPG|]]
